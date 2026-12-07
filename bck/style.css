@@ -28,6 +28,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .event-card[open] .expander-icon { transform: rotate(45deg); }
 .event-heading time { flex: none; }
 .event-subtitle, .meta { color: #555f68; display: block; margin-top: .25rem; }
+.cantata-readings { margin-top: .75rem; font-size: .875rem; white-space: nowrap; overflow-x: auto; }
+.event-body p.meta, .result-list p.meta { font-size: .875rem; line-height: 1.5; margin: .875rem 0 0; }
 .event-subtitle { font-style: italic; }
 .badge { color: #005bbd; font-size: .8rem; font-weight: bold; }
 .event-body { padding: 0 .8rem .8rem; }
@@ -36,8 +38,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .result-list li { background: white; border: 1px solid #d5dce2; border-radius: .3rem; padding: .8rem; margin: .5rem 0; }
 .cantata-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
 .cantata-heading strong { min-width: 0; overflow-wrap: anywhere; }
-.listening-links { display: flex; flex: none; gap: .25rem; }
+.listening-links { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: .25rem; max-width: 10rem; }
 .listening-link { display: inline-flex; align-items: center; padding: .2rem; }
+.all-of-bach-link { align-self: center; font-size: .875rem; white-space: nowrap; }
 .youtube-icon { display: grid; place-items: center; width: 1.5rem; height: 1.125rem; border-radius: .25rem; background: #f00; }
 .youtube-icon::before { content: ""; border-top: .25rem solid transparent; border-bottom: .25rem solid transparent; border-left: .375rem solid white; }
 .spotify-icon { display: block; width: 1.5rem; height: 1.5rem; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231ed760'/%3E%3Cg fill='none' stroke='%23191919' stroke-linecap='round'%3E%3Cpath d='M5 8c5-1.6 10-1.2 14 1' stroke-width='2'/%3E%3Cpath d='M6 12c4-1.2 8-0.8 11.5 1' stroke-width='1.8'/%3E%3Cpath d='M7 16c3-0.8 6-0.5 9 1' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E"); }

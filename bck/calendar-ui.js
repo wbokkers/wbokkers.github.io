@@ -24,10 +24,21 @@
 
   try {
 	const memory = new odin.WasmMemoryInterface();
+	let allOfBach = [];
+	try {
+	  const indexResponse = await fetch("all-of-bach-index.json", { cache: "no-cache" });
+	  if (!indexResponse.ok) throw new Error(`All of Bach index: HTTP ${indexResponse.status}`);
+	  allOfBach = await indexResponse.json();
+	  if (!Array.isArray(allOfBach)) throw new Error("All of Bach index must be an array");
+	} catch (error) {
+	  allOfBach = [];
+	  console.warn("Could not load All of Bach links:", error);
+	}
+
 	const response = await fetch("cantate-index.json");
 	if (!response.ok) throw new Error(`Cantata data: HTTP ${response.status}`);
 	const bytes = new Uint8Array(await response.arrayBuffer());
-	await odin.runWasm("app.wasm", null, null, memory);
+	await odin.runWasm("app.wasm?v=readings", null, null, memory);
 	const ptr = memory.exports.allocate_input(bytes.length);
 	if (!ptr) throw new Error("Could not allocate cantata input");
 	new Uint8Array(memory.memory.buffer, ptr, bytes.length).set(bytes);
@@ -80,9 +91,29 @@
 		listeningLink(cantata, "YouTube", `https://www.youtube.com/results?search_query=${encodeURIComponent(`BWV${cantata.bwv}`)}`, "youtube-icon"),
 		listeningLink(cantata, "Spotify", `https://open.spotify.com/search/${encodeURIComponent(`BWV ${cantata.bwv}`)}`, "spotify-icon")
 	  );
+	  const performance = allOfBach.find(entry => entry.bwv === cantata.bwv && entry.name === cantata.name.trim());
+	  if (performance) {
+		const link = element("a", "All of Bach", "all-of-bach-link");
+		link.href = performance.url;
+		link.target = "_blank";
+		link.rel = "noopener noreferrer";
+		link.title = `Bekijk BWV ${cantata.bwv} bij All of Bach (opent in een nieuw tabblad)`;
+		link.setAttribute("aria-label", `All of Bach: BWV ${cantata.bwv}, ${cantata.name} (opent in een nieuw tabblad)`);
+		links.append(link);
+	  }
 	  heading.append(title, links);
 	  item.append(heading, element("span", info(cantata), "meta"));
+	  const readings = [
+		cantata.epistle?.trim() && `Lezing: ${cantata.epistle.trim()}`,
+		cantata.gospel?.trim() && `Evangelie: ${cantata.gospel.trim()}`
+	  ].filter(Boolean);
+	  if (readings.length) {
+		const line = element("span", readings.join(" · "), "meta cantata-readings");
+		line.tabIndex = 0;
+		item.append(line);
+	  }
 	  if (cantata.notes) item.append(element("p", cantata.notes, "meta"));
+	  if (cantata.schweitzer) item.append(element("p", `Schweitzer: ${cantata.schweitzer}`, "meta"));
 	  return item;
 	}
 	function showCalendar(targetId, shouldScroll = false) {
