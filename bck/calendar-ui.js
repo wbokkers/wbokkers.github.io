@@ -113,7 +113,7 @@
 		item.append(line);
 	  }
 	  if (cantata.notes) item.append(element("p", cantata.notes, "meta"));
-	  if (cantata.schweitzer) item.append(element("p", `Schweitzer: ${cantata.schweitzer}`, "meta"));
+	//   if (cantata.schweitzer) item.append(element("p", `Schweitzer: ${cantata.schweitzer}`, "meta"));
 	  return item;
 	}
 	function showCalendar(targetId, shouldScroll = false) {
