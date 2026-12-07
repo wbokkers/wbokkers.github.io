@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Techniek - Bach Cantate-Kalender</title>
+  <link rel="icon" type="image/png" href="logo_blue.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header"><a class="brand" href="./">Bach Cantate-Kalender</a><a href="info.html">Informatie</a></header>
+  <main class="information">
+    <h1>De techniek achter de kalender</h1>
+    <p>De Bach Cantate-Kalender is een lichte webapp, zonder groot UI-framework of aparte applicatieserver.</p>
+    <ul>
+      <li><strong>Interface:</strong> HTML en CSS, met een kleine JavaScript-laag voor browserbediening en het tonen van resultaten.</li>
+      <li><strong>Rekenkern:</strong> <a href="https://odin-lang.org/">Odin</a>, gecompileerd naar WebAssembly (Wasm). Deze berekent het kerkelijk jaar, koppelt cantates aan gebeurtenissen en verzorgt het zoeken. Alles draait lokaal in de browser.</li>
+      <li><strong>Gegevens:</strong> de cantates staan in <code>cantate-index.json</code>. JavaScript geeft dit bestand door aan Odin en ontvangt de kalender- en zoekresultaten terug als JSON.</li>
+      <li><strong>Hosting:</strong> alleen statische bestanden, geschikt voor GitHub Pages. De Odin-kern is ook herbruikbaar voor een toekomstige commandoregelversie.</li>
+    </ul>
+    <p>Wim Bokkers</p>
+    <p><a href="info.html">Terug naar de informatiepagina</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #212529; background: #f7f8fa; }
+a { color: #005bbd; }
+.app-header { background: #052767; color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.app-header a { color: white; }
+.brand { font-size: 1.1rem; font-weight: bold; text-decoration: none; }
+main { max-width: 70rem; margin: auto; }
+.year-bar { background: #0069d9; color: white; padding: .7rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; position: sticky; top: 0; z-index: 1; }
+h1 { margin: 0; font-size: 1.15rem; }
+.year-controls { display: flex; gap: .4rem; }
+button { border: 1px solid #59616a; border-radius: .25rem; padding: .55rem .75rem; background: #59616a; color: white; font-size: 1rem; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #e6a700; outline-offset: 2px; }
+.search-bar { padding: 1rem 1rem .25rem; }
+.search-bar label { display: block; font-weight: bold; margin-bottom: .35rem; }
+.search-bar input { width: 100%; max-width: 36rem; padding: .65rem; font: inherit; border: 1px solid #78838e; border-radius: .25rem; }
+#status { margin: .8rem 1rem; }
+#status:empty { display: none; }
+#calendar, #results { padding: 0 1rem 1rem; }
+.event-card { background: white; border: 1px solid #007bff; border-radius: .35rem; margin: .5rem 0; box-shadow: 0 .125rem .25rem #0002; scroll-margin-top: 5rem; }
+.event-card.upcoming { border-width: 4px; }
+.event-card summary { padding: .8rem; cursor: pointer; list-style: none; }
+.event-card summary::-webkit-details-marker { display: none; }
+.event-heading { color: #005bbd; font-weight: bold; display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
+.event-title { display: flex; align-items: baseline; gap: .55rem; min-width: 0; }
+.expander-icon { position: relative; top: -1px; flex: none; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.event-card[open] .expander-icon { transform: rotate(45deg); }
+.event-heading time { flex: none; }
+.event-subtitle, .meta { color: #555f68; display: block; margin-top: .25rem; }
+.event-subtitle { font-style: italic; }
+.badge { color: #005bbd; font-size: .8rem; font-weight: bold; }
+.event-body { padding: 0 .8rem .8rem; }
+.event-body ul, .result-list { list-style: none; margin: 0; padding: 0; }
+.event-body li, .result-list li { padding: .65rem 0; border-top: 1px solid #ddd; }
+.result-list li { background: white; border: 1px solid #d5dce2; border-radius: .3rem; padding: .8rem; margin: .5rem 0; }
+.cantata-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+.cantata-heading strong { min-width: 0; overflow-wrap: anywhere; }
+.listening-links { display: flex; flex: none; gap: .25rem; }
+.listening-link { display: inline-flex; align-items: center; padding: .2rem; }
+.youtube-icon { display: grid; place-items: center; width: 1.5rem; height: 1.125rem; border-radius: .25rem; background: #f00; }
+.youtube-icon::before { content: ""; border-top: .25rem solid transparent; border-bottom: .25rem solid transparent; border-left: .375rem solid white; }
+.spotify-icon { display: block; width: 1.5rem; height: 1.5rem; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231ed760'/%3E%3Cg fill='none' stroke='%23191919' stroke-linecap='round'%3E%3Cpath d='M5 8c5-1.6 10-1.2 14 1' stroke-width='2'/%3E%3Cpath d='M6 12c4-1.2 8-0.8 11.5 1' stroke-width='1.8'/%3E%3Cpath d='M7 16c3-0.8 6-0.5 9 1' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
+.result-list button { background: none; color: #005bbd; border: 0; text-decoration: underline; padding: .35rem 0; }
+.information { padding: 1rem; line-height: 1.55; }
+@media (max-width: 420px) { .year-bar { flex-wrap: wrap; } .year-controls { margin-left: auto; } }
+
