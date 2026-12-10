@@ -15,8 +15,8 @@
     <ul>
       <li><strong>Interface:</strong> HTML en CSS, met een kleine JavaScript-laag voor browserbediening en het tonen van resultaten.</li>
       <li><strong>Rekenkern:</strong> <a href="https://odin-lang.org/">Odin</a>, gecompileerd naar WebAssembly (Wasm). Deze berekent het kerkelijk jaar, koppelt cantates aan gebeurtenissen en verzorgt het zoeken. Alles draait lokaal in de browser.</li>
-      <li><strong>Gegevens:</strong> de cantates staan in <code>cantate-index.json</code>. JavaScript geeft dit bestand door aan Odin en ontvangt de kalender- en zoekresultaten terug als JSON.</li>
-      <li><strong>Hosting:</strong> alleen statische bestanden, geschikt voor GitHub Pages. De Odin-kern is ook herbruikbaar voor een toekomstige commandoregelversie.</li>
+      <li><strong>Gegevens:</strong> de cantate-index is bij het bouwen opgenomen in de Wasm-module. Odin leest deze gegevens en geeft de kalender- en zoekresultaten als JSON door aan JavaScript.</li>
+      <li><strong>Hosting:</strong> De website bestaat uit statische bestanden.</li>
     </ul>
     <p>Wim Bokkers</p>
     <p><a href="info.html">Terug naar de informatiepagina</a></p>

@@ -3,6 +3,7 @@
 (async () => {
   const status = document.getElementById("status");
   const output = document.getElementById("calendar-data");
+  const searchInput = document.getElementById("search-input");
   const calendar = document.getElementById("calendar");
   const results = document.getElementById("results");
   const search = document.getElementById("search");
@@ -35,31 +36,24 @@
 	  console.warn("Could not load All of Bach links:", error);
 	}
 
-	const response = await fetch("cantate-index.json");
-	if (!response.ok) throw new Error(`Cantata data: HTTP ${response.status}`);
-	const bytes = new Uint8Array(await response.arrayBuffer());
-	await odin.runWasm("app.wasm?v=readings", null, null, memory);
-	const ptr = memory.exports.allocate_input(bytes.length);
-	if (!ptr) throw new Error("Could not allocate cantata input");
-	new Uint8Array(memory.memory.buffer, ptr, bytes.length).set(bytes);
-	if (!memory.exports.prepare_cantatas(ptr, bytes.length)) throw new Error("Could not parse cantata data");
+	await odin.runWasm("app.wasm?v=version3", null, null, memory);
+	if (!memory.exports.prepare_cantatas()) throw new Error("Could not parse cantata data");
 	const cache = new Map();
 	function getEvents(year) {
-	  if (!cache.has(year)) {
+	  const currentYear = currentChurchYear();
+	  if (year === currentYear || !cache.has(year)) {
 		if (!memory.exports.make_calendar(year)) throw new Error(`Could not calculate calendar for ${year}`);
 		const entries = JSON.parse(output.textContent);
-		cache.set(year, entries.map(entry => ({ ...entry.event, cantatas: entry.cantatas })));
+		const events = entries.map(entry => ({ ...entry.event, cantatas: entry.cantatas, is_upcoming: entry.is_upcoming }));
+		if (year !== currentYear) cache.set(year, events);
+		return events;
 	  }
-	  return cache.get(year);
-	}
-	function localDate() {
-	  const date = new Date();
-	  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+	  return cache.get(year).map(event => ({ ...event, is_upcoming: false }));
 	}
 	function currentChurchYear() {
-	  const today = localDate();
-	  const year = Number(today.slice(0, 4));
-	  return today >= getEvents(year)[0].date ? year : year - 1;
+	  const year = memory.exports.get_current_church_year();
+	  if (year < 0) throw new Error("Could not calculate current church year");
+	  return year;
 	}
 	let year = currentChurchYear();
 	const formatter = new Intl.DateTimeFormat("nl-NL", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
@@ -118,9 +112,7 @@
 	}
 	function showCalendar(targetId, shouldScroll = false) {
 	  const events = getEvents(year);
-	  const nowYear = currentChurchYear();
-	  const today = localDate();
-	  const upcoming = year === nowYear ? events.find(event => event.date >= today) : null;
+	  const upcoming = events.find(event => event.is_upcoming);
 	  document.getElementById("year-label").textContent = `Kalender ${year}-${year + 1}`;
 	  previous.disabled = year <= 1583;
 	  next.disabled = year >= 9998;
@@ -177,11 +169,9 @@
 	  calendar.hidden = !!query;
 	  if (!query) { results.replaceChildren(); status.textContent = ""; return; }
 	  const currentYear = currentChurchYear();
-	  const bytes = new TextEncoder().encode(query);
-	  const ptr = memory.exports.allocate_input(bytes.length);
-	  if (!ptr) throw new Error("Could not allocate search input");
-	  new Uint8Array(memory.memory.buffer, ptr, bytes.length).set(bytes);
-	  if (!memory.exports.search_catalogue(ptr, bytes.length, currentYear)) throw new Error("Could not search cantata data");
+	  searchInput.value = query;
+	  searchInput.utf8Length = new TextEncoder().encode(query).length;
+	  if (!memory.exports.search_catalogue(currentYear)) throw new Error("Could not search cantata data");
 	  const matches = JSON.parse(output.textContent) || [];
 	  const title = element("h2", `${matches.length} ${matches.length === 1 ? "resultaat" : "resultaten"}`);
 	  const list = element("ul", "", "result-list");
